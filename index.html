@@ -78,6 +78,26 @@ h1{margin:0;padding-top:56vh;font-size:21px;font-weight:600;letter-spacing:.015e
 <pre id="scr" aria-label="Registro do sistema" hidden></pre>
 <div id="console" hidden></div>
 
+<script>
+(function () {
+  var status = document.getElementById('liveLog');
+  var aviso = 'Navegador não compatível';
+  function resumir() {
+    var texto = status.textContent;
+    if (!/^\s*(?:\[-\]\s*)?(?:Error:\s*)?Navegador não compatível(?:\s*:|\s*$)/i.test(texto)) return;
+    if (texto !== aviso) {
+      console.error(texto);
+      status.textContent = aviso;
+    }
+    status.removeAttribute('title');
+  }
+  new MutationObserver(resumir).observe(status, {
+    childList: true, characterData: true, subtree: true,
+    attributes: true, attributeFilter: ['title']
+  });
+  resumir();
+})();
+</script>
 <script src="src/main.js" defer></script>
 </body>
 
