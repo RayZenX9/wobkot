@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR" manifest="Cache.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache | RayZenX</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;position:relative;min-height:580px;height:100vh;overflow-x:hidden;color:#f7f6f7;text-align:center;font:15px/1.5 Arial,sans-serif;background:radial-gradient(ellipse at center,#280b13,transparent 54%),#08080b}
+.wing{position:absolute;left:0;top:32%;width:calc(50% - 64px);height:22vh;transform:translateY(-50%)}
+.right{left:auto;right:0;transform:translateY(-50%) scaleX(-1)}
+.brand{position:absolute;left:0;top:6vh;width:100%;letter-spacing:.025em;font-size:28px;font-weight:700;color:white;transform:skewX(-8deg)}
+.brand span{color:#ff2945;text-shadow:0 0 16px rgba(255,20,55,.22)}
+.version{position:absolute;bottom:6vh;width:100%;font-size:13px;letter-spacing:.1em;color:#aba6ae}
+.version span{color:#ff5366;margin:0 12px}
+.mark{position:absolute;top:32%;left:50%;transform:translate(-50%,-50%);width:106px;height:96px;filter:drop-shadow(0 0 14px #ff123448)}
+
+#cache-box{width:86%;max-width:440px;margin:auto;padding-top:46vh;padding-top:max(264px,46vh);padding-bottom:112px}
+#status{font-size:20px;margin:0 0 6px}
+#detail{font-size:15px;color:#c6bcc1;min-height:24px;overflow-wrap:anywhere}
+.bar{height:6px;border-radius:4px;background:#34262b;margin:20px auto 9px}
+#fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#da0326,#ff4459);box-shadow:0 0 12px #ff153544;transition:width .15s linear}
+#percent{font-weight:bold;font-variant-numeric:tabular-nums}
+#back{display:inline-block;background:#100b0f;border:1px solid #af233b;color:white;text-decoration:none;margin-top:22px;padding:10px 22px;border-radius:6px}
+#back:hover,#back:focus{background:#97152b;outline:2px solid #ff7b90;outline-offset:3px}
+@media(max-height:580px){#cache-box{padding-top:264px}.mark{width:78px;height:74px}}
+</style></head><body>
+<b class="brand"><span>Ray</span>Zen<span>X</span></b>
+<svg class="wing left" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="edge"><stop stop-color="#ff002a" stop-opacity=".08"/><stop offset=".8" stop-color="#ec0027"/><stop offset="1" stop-color="#ff8991"/></linearGradient></defs>
+<path fill="url(#edge)" d="M0 12 582 82 531 64 800 100 608 85 659 101Z M0 110 728 107 496 114Z"/>
+<path fill="none" stroke="url(#edge)" d="M0 1 483 59 441 44 745 88M0 151 484 121 406 142 787 106"/>
+<path fill="#ff213e" d="M707 105 800 100 680 113Z"/>
+</svg><svg class="wing right" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
+<path fill="url(#edge)" d="M0 12 582 82 531 64 800 100 608 85 659 101Z M0 110 728 107 496 114Z"/>
+<path fill="none" stroke="url(#edge)" d="M0 1 483 59 441 44 745 88M0 151 484 121 406 142 787 106"/>
+<path fill="#ff213e" d="M707 105 800 100 680 113Z"/>
+</svg>
+<svg class="mark" viewBox="0 0 100 90" aria-hidden="true">
+<path fill="#ff183b" d="M0 2 33 14 93 88 61 75Z"/>
+<path fill="#ff6675" d="M0 2 33 14 51 37Z"/>
+<path fill="#fff" d="M55 34 70 16 100 0 64 45Z M39 44 47 55 28 76 0 90Z"/>
+<path fill="#ff3047" d="M13 24 32 42 6 70 24 42Z M85 24 69 47 91 70 76 47Z"/>
+</svg>
+
+<main id="cache-box">
+<div aria-live="polite"><h1 id="status">Preparando o cache…</h1><div id="detail"></div></div>
+<div class="bar"><div id="fill"></div></div>
+<div id="percent">0%</div>
+<a id="back" href="index.html">Voltar ao início</a>
+</main>
+<footer class="version">PS4<span> / </span>FW 9.00 – 14.00</footer>
+<script>
+(function(){
+    var app = window.applicationCache;
+    var fill = document.getElementById("fill");
+    var percent = document.getElementById("percent");
+    var status = document.getElementById("status");
+    var detail = document.getElementById("detail");
+    var finished = false;
+
+    function setProgress(p, msg, info) {
+        p = Math.max(0, Math.min(100, p));
+        fill.style.width = p + "%";
+        percent.textContent = p + "%";
+        status.textContent = msg;
+        detail.textContent = info || "";
+    }
+
+    function finish(msg, info) {
+        if (finished) return;
+        finished = true;
+        setProgress(100, msg, info || "Abrindo o RayZenX…");
+        window.setTimeout(function(){ window.location.replace("index.html"); }, 650);
+    }
+
+    if (!app) {
+        setProgress(0, "Cache indisponível", "Este navegador não oferece suporte ao cache de aplicativos.");
+        return;
+    }
+
+    app.addEventListener("checking", function(){
+        setProgress(0, "Verificando o cache…", "Conferindo a versão do manifesto.");
+    }, false);
+
+    app.addEventListener("downloading", function(){
+        setProgress(0, "Preparando o cache…", "Baixando os arquivos necessários.");
+    }, false);
+
+    app.addEventListener("progress", function(e){
+        var total = e.total || 0;
+        var loaded = e.loaded || 0;
+        var p = total ? Math.floor((loaded / total) * 100) : 0;
+        setProgress(p, "Salvando no cache: " + p + "%", loaded + " / " + total + " arquivos");
+    }, false);
+
+    app.addEventListener("cached", function(){
+        finish("Cache concluído", "Todos os arquivos foram salvos.");
+    }, false);
+
+    app.addEventListener("updateready", function(){
+        try { app.swapCache(); } catch (e) {}
+        finish("Atualização concluída", "A nova versão está pronta.");
+    }, false);
+
+    app.addEventListener("noupdate", function(){
+        finish("O cache já está atualizado", "Nenhuma versão nova disponível.");
+    }, false);
+
+    app.addEventListener("error", function(){
+        if (app.status !== app.UNCACHED) {
+            finish("Usando o cache existente", "Atualização indisponível. Vamos usar a versão salva.");
+        } else {
+            setProgress(0, "Falha ao baixar os arquivos", "Verifique a conexão e recarregue a página.");
+        }
+    }, false);
+
+    app.addEventListener("obsolete", function(){
+        setProgress(0, "Cache desatualizado", "Recarregue a página para criar um novo cache.");
+    }, false);
+
+    if (window.location.search.indexOf("update=1") !== -1) {
+        setProgress(0, "Atualizando o cache…", "Procurando arquivos atualizados.");
+        window.setTimeout(function(){
+            try { app.update(); }
+            catch (e) { setProgress(0, "Falha ao atualizar o cache", String(e)); }
+        }, 300);
+    } else if (app.status === app.IDLE) {
+        finish("Cache pronto", "Usando os arquivos salvos.");
+    } else if (app.status === app.UPDATEREADY) {
+        try { app.swapCache(); } catch (e) {}
+        finish("Atualização concluída", "A nova versão está pronta.");
+    }
+})();
+</script>
+</body>
+</html>
