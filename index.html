@@ -112,6 +112,28 @@ body.quiet footer{bottom:6vh;padding:0;color:#aba6ae;background:none;letter-spac
 <pre id="scr" aria-label="Host log" hidden></pre>
 <div id="console" hidden></div>
 <footer>PS4　/　FW 9.00 – 14.00</footer>
+<script>
+(function () {
+  var painel = document.getElementById('liveLog');
+  function traduzir() {
+    var original = painel.textContent;
+    var texto = original.replace(/^\s*(?:\[[+*-]\]\s*)?(?:Error:\s*)?/i, '').trim();
+    var rotulo;
+    if (/^(?:unsupported user agent|navegador (?:não compatível|incompatível))(?:\s*:|$)/i.test(texto))
+      rotulo = 'Navegador incompatível';
+    else if (/^(?:compatible browser|browser compatible|navegador compatível)[.!]*$/i.test(texto))
+      rotulo = 'Navegador compatível';
+    else if (/^(?:jailbroken|desbloqueado|desbloqueio realizado)(?:\s+com sucesso)?[ !.]*$/i.test(texto))
+      rotulo = 'Desbloqueado';
+    else if (/^=*\s*(?:end|finalizado)\s*=*$/i.test(texto))
+      rotulo = 'Finalizado';
+    else return;
+    if (original !== rotulo) painel.textContent = rotulo;
+    if (painel.title !== rotulo) painel.title = rotulo;
+  }
+  new MutationObserver(traduzir).observe(painel, {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title']});
+})();
+</script>
 <script src="src/main.js" defer></script>
 </body>
 
