@@ -1,21 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR" manifest="Cache.manifest">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PS4 9.00 - 14.00 FW GoldHEN Host por RayZenX</title>
-<script>
-      var appCache = window.applicationCache;
 
-      if (appCache.status === 0) {
-          window.location.replace("cache.html");
-      }
-
-      appCache.addEventListener("updateready", function () {
-          appCache.swapCache();
-          window.location.replace("cache.html");
-      });
-</script>
 <style>
 
 *{box-sizing:border-box}
@@ -93,30 +82,14 @@ body.quiet footer{bottom:6vh;padding:0;color:#aba6ae;background:none;letter-spac
   <p>GoldHEN Host</p>
 </div>
 <div id="main-content">
-  <div id="console-view" class="app-view selected">
-    
-    <h1>Wobkot</h1>
-    <div id="reboot"></div>
-    <div id="verdict"></div>
-    <div id="danger"></div>
-    <div id="stage">Starting WebKit...</div>
-    <div id="vitals"></div>
-    <div id="cfg"></div>
-    <pre id="early"></pre>
-    <div id="nav"></div>
-    <div hidden id="arm"></div>
-    <div id="wrap">
-      <table><thead><tr><th>#</th><th>test</th><th>st</th><th>result</th></tr></thead><tbody id="rows"></tbody></table>
-    </div>
-    <div id="tally"></div>
-    <div id="summary"></div>
-  </div>
-  <div id="liveLog" role="status" aria-live="polite">Iniciando o GoldHEN…</div>
+<div id="liveLog" role="status" aria-live="polite">Navegador não verificado</div>
 </div>
-<pre id="scr" aria-label="Host log" hidden></pre>
-<div id="console" hidden></div>
 <footer>PS4　/　FW 9.00 – 14.00</footer>
-<script src="src/main.js" defer></script>
+<script>
+  // Verifica apenas a identificação informada pelo navegador.
+  var ps4 = /\bPlayStation 4\b/i.test(navigator.userAgent);
+  document.getElementById('liveLog').textContent =
+    ps4 ? 'Navegador compatível' : 'Navegador incompatível';
+</script>
 </body>
-
 </html>
