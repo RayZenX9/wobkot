@@ -1,55 +1,91 @@
-<!DOCTYPE html>
-<html lang="pt-BR" manifest="Cache.manifest">
+<html lang="en" manifest="Cache.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cache | RayZenX</title>
+<title>RayZenX Exploit Host</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;position:relative;min-height:580px;height:100vh;overflow-x:hidden;color:#f7f6f7;text-align:center;font:15px/1.5 Arial,sans-serif;background:radial-gradient(ellipse at center,#280b13,transparent 54%),#08080b}
-.wing{position:absolute;left:0;top:32%;width:calc(50% - 64px);height:22vh;transform:translateY(-50%)}
-.right{left:auto;right:0;transform:translateY(-50%) scaleX(-1)}
-.brand{position:absolute;left:0;top:6vh;width:100%;letter-spacing:.025em;font-size:28px;font-weight:700;color:white;transform:skewX(-8deg)}
-.brand span{color:#ff2945;text-shadow:0 0 16px rgba(255,20,55,.22)}
-.version{position:absolute;bottom:6vh;width:100%;font-size:13px;letter-spacing:.1em;color:#aba6ae}
-.version span{color:#ff5366;margin:0 12px}
-.mark{position:absolute;top:32%;left:50%;transform:translate(-50%,-50%);width:106px;height:96px;filter:drop-shadow(0 0 14px #ff123448)}
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    background:#111;
+    color:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+    overflow:hidden;
+}
+body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+#cache-box{
+    width:min(760px,88vw);
+    text-align:center;
+}
+h1{
+    margin:0 0 8px;
+    font-size:clamp(20px,5vw,30px);
+    font-weight:800;
+}
+#subtitle{
+    margin:0 0 28px;
+    color:#8f9198;
+    font-weight:700;
+}
+#status{
+    font-size:1.15rem;
+    font-weight:800;
+    margin-bottom:10px;
+}
+#detail{
+    min-height:20px;
+    color:#6f7076;
+    font-size:.9rem;
+}
+.bar{
+    width:100%;
+    height:18px;
+    margin-top:22px;
+    background:#242529;
+    border:1px solid #3b3c42;
+    border-radius:999px;
+    overflow:hidden;
+}
+#fill{
+    width:0%;
+    height:100%;
+    background:#2f78c4;
+    transition:width .15s linear;
+}
+#percent{
+    margin-top:10px;
+    color:#9bbfe3;
+    font-weight:800;
+}
+#back{
+    margin-top:28px;
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:10px;
+    border:1px solid #3c78ad;
+    background:#1c3852;
+    color:#fff;
+    font-weight:800;
+    text-decoration:none;
+}
+</style>
+</head>
+<body>
+<div id="cache-box">
+    <h1>Wobkot PS4 Host</h1>
+    <p id="subtitle">Cache</p>
+    <div id="status">Preparing cache...</div>
+    <div id="detail"></div>
+    <div class="bar"><div id="fill"></div></div>
+    <div id="percent">0%</div>
+    <a id="back" href="index.html">Back to Wobkot</a>
+</div>
 
-#cache-box{width:86%;max-width:440px;margin:auto;padding-top:46vh;padding-top:max(264px,46vh);padding-bottom:112px}
-#status{font-size:20px;margin:0 0 6px}
-#detail{font-size:15px;color:#c6bcc1;min-height:24px;overflow-wrap:anywhere}
-.bar{height:6px;border-radius:4px;background:#34262b;margin:20px auto 9px}
-#fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#da0326,#ff4459);box-shadow:0 0 12px #ff153544;transition:width .15s linear}
-#percent{font-weight:bold;font-variant-numeric:tabular-nums}
-#back{display:inline-block;background:#100b0f;border:1px solid #af233b;color:white;text-decoration:none;margin-top:22px;padding:10px 22px;border-radius:6px}
-#back:hover,#back:focus{background:#97152b;outline:2px solid #ff7b90;outline-offset:3px}
-@media(max-height:580px){#cache-box{padding-top:264px}.mark{width:78px;height:74px}}
-</style></head><body>
-<b class="brand"><span>Ray</span>Zen<span>X</span></b>
-<svg class="wing left" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="edge"><stop stop-color="#ff002a" stop-opacity=".08"/><stop offset=".8" stop-color="#ec0027"/><stop offset="1" stop-color="#ff8991"/></linearGradient></defs>
-<path fill="url(#edge)" d="M0 12 582 82 531 64 800 100 608 85 659 101Z M0 110 728 107 496 114Z"/>
-<path fill="none" stroke="url(#edge)" d="M0 1 483 59 441 44 745 88M0 151 484 121 406 142 787 106"/>
-<path fill="#ff213e" d="M707 105 800 100 680 113Z"/>
-</svg><svg class="wing right" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
-<path fill="url(#edge)" d="M0 12 582 82 531 64 800 100 608 85 659 101Z M0 110 728 107 496 114Z"/>
-<path fill="none" stroke="url(#edge)" d="M0 1 483 59 441 44 745 88M0 151 484 121 406 142 787 106"/>
-<path fill="#ff213e" d="M707 105 800 100 680 113Z"/>
-</svg>
-<svg class="mark" viewBox="0 0 100 90" aria-hidden="true">
-<path fill="#ff183b" d="M0 2 33 14 93 88 61 75Z"/>
-<path fill="#ff6675" d="M0 2 33 14 51 37Z"/>
-<path fill="#fff" d="M55 34 70 16 100 0 64 45Z M39 44 47 55 28 76 0 90Z"/>
-<path fill="#ff3047" d="M13 24 32 42 6 70 24 42Z M85 24 69 47 91 70 76 47Z"/>
-</svg>
-
-<main id="cache-box">
-<div aria-live="polite"><h1 id="status">Preparando o cache…</h1><div id="detail"></div></div>
-<div class="bar"><div id="fill"></div></div>
-<div id="percent">0%</div>
-<a id="back" href="index.html">Voltar ao início</a>
-</main>
-<footer class="version">PS4<span> / </span>FW 9.00 – 14.00</footer>
 <script>
 (function(){
     var app = window.applicationCache;
@@ -70,66 +106,66 @@ body{margin:0;position:relative;min-height:580px;height:100vh;overflow-x:hidden;
     function finish(msg, info) {
         if (finished) return;
         finished = true;
-        setProgress(100, msg, info || "Abrindo o RayZenX…");
+        setProgress(100, msg, info || "Opening Wobkot PS4...");
         window.setTimeout(function(){ window.location.replace("index.html"); }, 650);
     }
 
     if (!app) {
-        setProgress(0, "Cache indisponível", "Este navegador não oferece suporte ao cache de aplicativos.");
+        setProgress(0, "Application Cache unavailable", "This browser does not support the host cache.");
         return;
     }
 
     app.addEventListener("checking", function(){
-        setProgress(0, "Verificando o cache…", "Conferindo a versão do manifesto.");
+        setProgress(0, "Checking Wobkot PS4 cache...", "Checking the manifest version");
     }, false);
 
     app.addEventListener("downloading", function(){
-        setProgress(0, "Preparando o cache…", "Baixando os arquivos necessários.");
+        setProgress(0, "Caching Wobkot PS4 files...", "Downloading required host files");
     }, false);
 
     app.addEventListener("progress", function(e){
         var total = e.total || 0;
         var loaded = e.loaded || 0;
         var p = total ? Math.floor((loaded / total) * 100) : 0;
-        setProgress(p, "Salvando no cache: " + p + "%", loaded + " / " + total + " arquivos");
+        setProgress(p, "Caching: " + p + "%", loaded + " / " + total + " resources");
     }, false);
 
     app.addEventListener("cached", function(){
-        finish("Cache concluído", "Todos os arquivos foram salvos.");
+        finish("Cache complete — 100%", "All Wobkot PS4 files are cached");
     }, false);
 
     app.addEventListener("updateready", function(){
         try { app.swapCache(); } catch (e) {}
-        finish("Atualização concluída", "A nova versão está pronta.");
+        finish("Cache update complete — 100%", "The new host version is ready");
     }, false);
 
     app.addEventListener("noupdate", function(){
-        finish("O cache já está atualizado", "Nenhuma versão nova disponível.");
+        finish("Wobkot PS4 cache is up to date — 100%", "No new version is available");
     }, false);
 
     app.addEventListener("error", function(){
         if (app.status !== app.UNCACHED) {
-            finish("Usando o cache existente", "Atualização indisponível. Vamos usar a versão salva.");
+            finish("Using existing Wobkot PS4 cache", "Update unavailable; continuing with the saved version");
         } else {
-            setProgress(0, "Falha ao baixar os arquivos", "Verifique a conexão e recarregue a página.");
+            setProgress(0, "Cache download failed", "Check the host connection and reload this page");
         }
     }, false);
 
     app.addEventListener("obsolete", function(){
-        setProgress(0, "Cache desatualizado", "Recarregue a página para criar um novo cache.");
+        setProgress(0, "Cache is obsolete", "Reload the host to create a fresh cache");
     }, false);
 
     if (window.location.search.indexOf("update=1") !== -1) {
-        setProgress(0, "Atualizando o cache…", "Procurando arquivos atualizados.");
+        setProgress(0, "Updating Wobkot PS4 cache...", "Checking for updated files");
         window.setTimeout(function(){
             try { app.update(); }
-            catch (e) { setProgress(0, "Falha ao atualizar o cache", String(e)); }
+            catch (e) { setProgress(0, "Cache update failed", String(e)); }
         }, 300);
     } else if (app.status === app.IDLE) {
-        finish("Cache pronto", "Usando os arquivos salvos.");
+        finish("Wobkot PS4 cache is ready — 100%", "Using the saved host files");
     } else if (app.status === app.UPDATEREADY) {
         try { app.swapCache(); } catch (e) {}
-        finish("Atualização concluída", "A nova versão está pronta.");
+        finish("Cache update complete — 100%", "The new host version is ready");
     }
 })();
 </script>
